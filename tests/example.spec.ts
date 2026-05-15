@@ -27,6 +27,15 @@ test('verify valid login', async ({ page }) => {
     expect(currentUrl).not.toContain("inventory.html")
     });
    
+    test('verify invalid login 3', async ({ page }) => {
+      await page.locator(locators.usernameInput).fill("standard_user")
+      await page.locator(locators.passwordInput).fill("secret_sauce")
+      await page.locator(locators.loginButton).click()
+      await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html")
+      const currentUrl = page.url()
+      expect(currentUrl).not.toContain("xxxxxxxx")
+      });
+     
 
 test('Verify Products page displayed after login', async ({ page }) => {
   await page.locator(locators.usernameInput).fill("standard_user")
