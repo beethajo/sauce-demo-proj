@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 
 
-test.only('verify valid login', async ({ page }) => {
+test('verify valid login', async ({ page }) => {
   await page.locator(locators.usernameInput).fill("standard_user")
   await page.locator(locators.passwordInput).fill("secret_sauce")
   await page.locator(locators.loginButton).click()
@@ -18,7 +18,15 @@ test.only('verify valid login', async ({ page }) => {
   expect(currentUrl).toContain("inventory.htm")
   });
  
-  
+  test('verify invalid login 2', async ({ page }) => {
+    await page.locator(locators.usernameInput).fill("standard_user")
+    await page.locator(locators.passwordInput).fill("secret_sauce")
+    await page.locator(locators.loginButton).click()
+    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html")
+    const currentUrl = page.url()
+    expect(currentUrl).not.toContain("inventory.html")
+    });
+   
 
 test('Verify Products page displayed after login', async ({ page }) => {
   await page.locator(locators.usernameInput).fill("standard_user")
